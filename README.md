@@ -2,6 +2,8 @@
 
 **Aleksey Salkutsan · Алексей Салкуцан** · [ORCID](https://orcid.org/0009-0006-8717-0492) · v1.0.0 · 2026-12-28
 
+[Zenodo · v1.0.0](https://doi.org/10.5281/zenodo.25729437) · [All versions / Все версии](https://doi.org/10.5281/zenodo.25729436)
+
 [English reader](https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/before-i/en/) · [Русский ридер](https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/before-i/) · [GitHub release](https://github.com/kernelpanic888/before-the-i/releases/tag/v1.0.0)
 
 Can a system detect an effect of its own activity before it can attribute a specific signal to itself? Eight chapters follow a survey boat from the loss of a single observation to a question about experimental control. The essay covers OD-01 through OD-02.16. The reproducibility package covers the final model, OD-02.16.
