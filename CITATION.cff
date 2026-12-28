@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this bilingual research reader and its accompanying computational materials."
+title: 'Before the “I” / До появления Я'
+authors:
+  - family-names: Salkutsan
+    given-names: Aleksey
+    orcid: 'https://orcid.org/0009-0006-8717-0492'
+version: '1.0.0'
+date-released: '2026-12-28'
+repository-code: 'https://github.com/kernelpanic888/before-the-i'
+url: 'https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/before-i/en/'

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОД-02.16 · До слова «я»</title>
+<style>
+:root{color-scheme:dark;--bg:#061c19;--card:#0d2b26;--ink:#f4f4e7;--quiet:#b8d2c7;--mint:#94eac3;--dim:#34554d;--gold:#ffda99;--red:#ffc2ac}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#153d31,transparent 58%),var(--bg);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1080px,93%);margin:auto;padding:21px 0 42px}
+a{color:var(--mint);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,footer,.line,nav,.ribbon,.choices,.caps{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--dim);justify-content:space-between;padding-bottom:17px}
+header a{font:23px Georgia,serif;text-decoration:none;color:var(--ink)}
+.small{color:var(--mint);font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.55px}
+h1,h2,.verdict{font-family:Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(35px,5.25vw,62px);letter-spacing:-.03em;margin:28px 0 14px}
+h2{font-size:27px;margin:9px 0 13px}h3{font-size:16px;margin:16px 0 7px}
+.lead{max-width:865px;color:var(--quiet);font-size:clamp(16px,1.9vw,19px)}
+nav{margin:21px 0 14px}
+button,select{cursor:pointer;background:#153830;border:1px solid #47736a;color:var(--ink);font:inherit;font-size:15px;min-height:43px;padding:8px 13px;border-radius:10px;max-width:100%}
+button:disabled{opacity:.42;cursor:default}
+button:hover:enabled,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:#07211c;background:var(--mint);border-color:var(--mint);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px}
+section,details{min-width:0;background:var(--card);border:1px solid var(--dim);border-radius:19px;padding:clamp(17px,2.4vw,25px)}
+.note,footer{font-size:14px;color:var(--quiet)}
+.ribbon{margin-top:17px;border-radius:12px;background:#08201c;padding:13px 15px;gap:6px;min-height:66px}
+.intro{max-width:930px;margin-bottom:24px}
+h1{max-width:900px}h2{font-size:clamp(24px,3vw,30px)}b,strong{font-weight:600}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;margin:17px 0}
+label{display:grid;gap:7px;min-width:0;font-size:14px;color:var(--quiet)}select{width:100%;padding-right:23px}
+.tiles,.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}
+.tile{border:1px solid #41645b;border-radius:12px;background:#133931;padding:10px 0;text-align:center;line-height:1.55}
+.tile b{display:block;color:var(--mint);font-size:20px}
+code,.mono,.stat{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+code{font-size:20px;letter-spacing:3px}
+#families{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}
+.set{color:var(--mint);border:1px solid #47736a;border-radius:8px;padding:5px 10px;font-size:15px;letter-spacing:2px}
+.set.no{color:var(--gold);border-color:#876d48}
+.grid{align-items:stretch}
+.answer{background:linear-gradient(140deg,#164637,#0b2824 85%);border-color:#498b72}
+.answer[data-kind=echo]{border-color:#806544;background:linear-gradient(135deg,#3b3826,#132d27 83%)}
+.answer[data-kind=echo] .small,.answer[data-kind=echo] .stat{color:var(--gold)}
+.verdict{font-size:clamp(29px,3.8vw,42px);margin:14px 0;letter-spacing:-.02em}
+.metric{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-block:1px solid #ffffff31;padding-block:13px;margin:20px 0}
+.stat{font-size:36px;color:var(--mint);line-height:1.3}
+#why,#annotation{margin-bottom:13px}
+hr{margin:21px 0;border:0;border-bottom:1px solid var(--dim)}
+.sub{display:flex;align-items:baseline;justify-content:space-between;margin:33px 0 12px;gap:7px;flex-wrap:wrap}
+.sub h2{margin:0}
+input{width:100%;accent-color:var(--mint);margin:6px 0;min-height:28px}
+.rows{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+.row{background:#173d35;border-radius:6px;padding:7px 9px;color:var(--ink);font:15px/1.5 ui-monospace,monospace}
+.row.off{background:#102e28;color:#94aba4}
+.row.last{box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
+.chart{width:min(97%,330px);margin:0 auto}
+.chart svg{display:block;width:100%;font-family:ui-monospace,monospace}
+#ringAnswer{color:var(--gold);font:24px/1.2 Georgia,serif;margin:10px 0}
+#ringAnswer[data-kind=yes]{color:var(--mint)}
+details{margin-top:16px}summary{cursor:pointer;font-size:20px;color:var(--mint)}
+details p{max-width:960px;margin-top:12px}footer{margin-top:19px;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.sub{margin-top:29px}h1{font-size:clamp(32px,6.6vw,48px)}.chart{width:min(90%,285px)}}
+@media(max-width:490px){.panel{grid-template-columns:1fr;gap:9px}.row{font-size:13px;padding:6px 4px}.tiles{gap:5px}main{width:92%}.line{gap:6px}button{padding:7px 11px}.verdict{font-size:29px}.metric{gap:9px}.metric .note{font-size:13px}}
+</style></head>
+<body><main>
+<header><a href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/#research-entry">Чертоги Разума</a><span class="small">ОД-02.16 · Наблюдаемое различие</span></header>
+<h1>Собственное влияние до слова «я»</h1>
+<p class="lead intro">Может ли система обнаружить, что от неё что-то зависит, если она ещё не знает, какой из наблюдаемых сигналов принадлежит ей?</p>
+<div class="grid">
+<section>
+<div class="small">01 · Четыре варианта</div>
+<h2>Какие из них доступны системе?</h2>
+<p>После каждого варианта проводят две проверки. Цифры показывают ответы на первую и вторую проверку в отдельных опытах с одинаковым начальным фоном.</p>
+<div class="tiles" id="tiles"></div>
+<div class="panel">
+<label>Система может вызвать
+<select id="access"><option value="3" selected>Три из четырёх</option><option value="2">Два из четырёх</option><option value="1">Один из четырёх</option><option value="4">Все четыре</option><option value="0">Возможно, ни одного</option></select></label>
+<label>Внутренняя память
+<select id="budget"><option value="2" selected>1 бит · 2 состояния</option><option value="1">1 состояние · сброс</option><option value="3">До 3 состояний</option><option value="4">До 4 состояний</option><option value="0">Предел неизвестен</option></select></label>
+</div>
+<p class="note">Во всех опытах набор один и тот же. Система знает только его размер либо допускает, что набор пуст. Внутренний предел охватывает все пути, по которым вариант может повлиять на считывание изнутри.</p>
+<h3>Допустимые наборы</h3>
+<div id="families"></div>
+<p class="note" id="known"></p>
+</section>
+<section class="answer" id="answer" aria-live="polite">
+<div class="small" id="status"></div>
+<h2 class="verdict" id="conclusion"></h2>
+<p id="why"></p>
+<div class="metric">
+<div><div class="stat" id="required"></div><div class="note">Сколько состояний нужно внутри, если среда неизменна на доступных вариантах</div></div>
+<div><div class="stat" id="outside"></div><div class="note">Минимум состояний среды на доступных вариантах</div></div>
+</div>
+<p id="annotation"></p>
+<p class="note">Мы предполагаем, что система воспроизводимо запускает доступные варианты. Все следы до следующей проверки проходят через среду или учтённую внутреннюю память. Сам журнал закрыт от считывателя.</p>
+</section>
+</div>
+<div class="sub"><h2>В какой момент появляется доказательство?</h2><span class="small">02 · Один бит внутри</span></div>
+<div class="grid">
+<section>
+<p>Теперь все варианты доступны. Каждая проверка сравнивает только два из них. Выбери длину цепочки и добавляй записи по одной.</p>
+<nav aria-label="Длина цепочки"><button id="n3">3 варианта</button><button id="n4">4</button><button id="n5">5</button></nav>
+<label><span id="counter"></span><input id="pos" type="range" min="0" max="6" step="1" value="5"></label>
+<div class="line"><button id="less">− Запись</button><button id="more">+ Запись</button><button id="end">Все</button></div>
+<div class="rows" id="rows"></div>
+<p class="note">В одной строке стоят номер проверки, вариант и полученный ответ. Прочерк означает, что записи пока нет.</p>
+</section>
+<section aria-live="polite">
+<div class="small" id="rank"></div>
+<div class="chart" id="chart"></div>
+<h3 id="ringAnswer"></h3>
+<p id="explain"></p>
+<hr>
+<p class="note">Линия соединяет варианты, давшие разные ответы на один вопрос. Цифра у вершины показывает один из возможных кодов. Соседним вершинам нужны разные коды. Цвета помогают проследить одну из минимальных раскрасок.</p>
+</section>
+</div>
+<details open><summary>Что здесь означает «зависит от неё»?</summary>
+<p>Если в одинаковых начальных условиях менять только доступный системе вариант, хотя бы в двух опытах состояние за пределами её внутренней памяти обязано различаться. Это может быть след в ближайшей среде. Мы ещё не знаем, где именно он остался и что он собой представляет.</p>
+<p>В каждом допустимом объяснении может изменяться своя пара вариантов. При одном бите внутри любую заранее выбранную пару можно объяснить внутренней памятью, даже когда объяснить так весь опыт уже нельзя.</p>
+<p>Если источник меняется вместе с фоном, если считыватель видит журнал или если неизвестна ёмкость датчика, вывод о внешнем влиянии теряет опору. Из одной пассивной последовательности нельзя установить, кто вызвал изменение.</p>
+<p>Здесь проверяется способность вычислить вывод в конечной модели. Происхождение самой способности произвольно выбирать, формирование понятия «я» и переживание авторства остаются открытыми.</p></details>
+<footer><a href="README.md">Разбор и допущения</a><a href="Boundary.lean">Неизвестная граница</a><a href="Attribution.lean">Какая пара?</a><a href="Examples.lean">Примеры в Lean</a><a href="verification.log">Протокол</a><a href="census.json">Перебор</a></footer>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id), txt=(id,v)=>{get(id).textContent=String(v)};
+const names='АБВГД', ar=n=>Array.from({length:n},(_,i)=>i);
+const square=ar(4).flatMap(a=>[[a,0,a>>1],[a,1,a%2]]);
+function solve(t,ids){
+  const edges=[];
+  for(const [a,q,y] of t)for(const [b,r,z] of t){
+    if(q!==r||y===z||a>b)continue;
+    if(a===b)return null;
+    if(!edges.some(([i,j])=>i===a&&j===b))edges.push([a,b]);
+  }
+  const code={};
+  function colour(i,k){
+    if(i===ids.length)return true;
+    const a=ids[i];
+    for(let c=0;c<k;c++){
+      if(edges.some(([x,y])=>x===a&&code[y]===c||y===a&&code[x]===c))continue;
+      code[a]=c;
+      if(colour(i+1,k))return true;
+      delete code[a];
+    }
+    return false;
+  }
+  for(let r=1;r<=Math.max(1,ids.length);r++)if(colour(0,r))return {r,edges,code};
+  throw Error('Нет допустимого кода');
+}
+function unknown(t,d,k){
+  const groups=ar(16).map(m=>ar(4).filter(i=>m>>i&1)).filter(s=>s.length===d);
+  const items=groups.map(ids=>{
+    const v=solve(t.filter(([a])=>ids.includes(a)),ids);
+    return {ids,r:v.r, yes:k>0&&v.r>k};
+  });
+  const min=Math.min(...items.map(a=>a.r));
+  return {items,min,yes:items.every(a=>a.yes),outside:k?Math.ceil(min/k):1};
+}
+function refresh(){
+  const d=+get('access').value,k=+get('budget').value;
+  const {items,min,yes,outside}=unknown(square,d,k);
+  get('families').innerHTML=items.map(v=>'<span class="set mono '+(v.yes?'':'no')+'">'+
+      (v.ids.map(i=>names[i]).join('')||'∅')+'</span>').join('');
+  txt('known',d===4?'Все четыре варианта заведомо доступны.':d===0?'Уже одного допустимого пустого набора достаточно, чтобы исключить гарантию.':'Нет ни одного варианта, который входил бы во все наборы.');
+  get('answer').dataset.kind=yes?'yes':'echo';
+  txt('status',yes?'Влияние доказано в модели':'Гарантии нет');
+  txt('conclusion',yes?(d<4?'Влияние есть. Какой сигнал свой, пока неизвестно.':'Среда должна сохранить различие.'):'Возможен опыт без внешнего эффекта.');
+  txt('required',d?min:'—');txt('outside',d?outside:'—');
+  const example=items[0].ids.map(i=>names[i]).join(', ');
+  txt('why',!d?'Допустим, все четыре варианта вызваны внешним источником. Тогда система просто наблюдает.':!k?'Без известной верхней границы памяти система может хранить внутри весь выбранный вариант.':
+    d===1?'Для проверки влияния нужны хотя бы два воспроизводимых варианта при одинаковом фоне.':
+    'Возьмём набор '+example+'. У всех вариантов разные пары ответов. '+(yes?'Если бы среда оставалась одинаковой, двум вариантам пришлось бы дать один внутренний код. Тогда ответы совпали бы на обеих проверках.':'Каждому варианту можно выделить свой внутренний код. Считыватель по нему выдаст оба ответа даже при неизменной среде.'));
+  txt('annotation',yes?(k===1?'Внутри после сброса остаётся одно состояние. Любые два доступных варианта с разными ответами требуют различия в среде.':'Для каждого допустимого набора вывод сохраняется. Какая именно пара оставила разные следы в среде, по этим записям установить нельзя.'):
+    'Данных недостаточно для положительного вывода. Само влияние этим расчётом не опровергнуто.');
+  return {yes,min,outside};
+}
+function cycle(n){return ar(n).flatMap(i=>[[i,i,0],[(i+1)%n,i,1]])}
+let size=3;
+function paint(n,step){
+  size=n;const full=cycle(n),t=full.slice(0,step);
+  const {r,edges,code}=solve(t,ar(n));
+  const xy=ar(n).map(i=>[162+113*Math.sin(i*2*Math.PI/n),145-109*Math.cos(i*2*Math.PI/n)]);
+  const colors=['#94eac3','#ffda99','#d0baff'];
+  const line=edges.map(([a,b])=>'<line x1="'+xy[a][0]+'" x2="'+xy[b][0]+'" y1="'+xy[a][1]+'" y2="'+xy[b][1]+'" stroke="#8abfac" stroke-width="3"/>').join('');
+  const dots=xy.map(([x,y],i)=>'<g transform="translate('+x+','+y+')"><circle r="29" fill="'+colors[code[i]]+'"/><text fill="#08201c" text-anchor="middle" y="6" font-size="18" font-weight="600">'+names[i]+'·'+code[i]+'</text></g>').join('');
+  get('chart').innerHTML='<svg viewBox="0 0 324 '+(n===3?245:290)+'" role="img" aria-label="Различимые пары: '+(edges.map(([a,b])=>names[a]+names[b]).join(', ')||'нет')+'">'+line+dots+'</svg>';
+  [3,4,5].forEach(m=>get('n'+m).setAttribute('aria-pressed',String(m===n)));
+  get('pos').max=full.length;get('pos').value=step;
+  txt('counter','Записей в журнале · '+step+' из '+full.length);
+  get('rows').innerHTML=full.map(([a,q,y],i)=>'<div class="row '+(i>=step?'off':i===step-1?'last':'')+'">'+
+      (q+1)+' · '+names[a]+' → '+(i<step?y:'—')+'</div>').join('');
+  get('more').disabled=get('end').disabled=step>=full.length;
+  get('less').disabled=step<=0;
+  txt('rank','Нужно кодов · '+r+' / внутри есть 2');
+  get('ringAnswer').dataset.kind=r>2?'yes':'echo';
+  txt('ringAnswer',r>2?'Двух кодов больше не хватает':'Внутренней памяти пока хватает');
+  txt('explain',r>2?'Последняя запись замкнула нечётную цепочку. При чередовании двух кодов концы получают один код, но последняя проверка требует разных. Нужен след в среде.':
+      step===full.length?'В чётной цепочке два кода можно чередовать по кругу. Ответы совместимы с неизменной средой.':
+      step===full.length-1?'Повторы уже сделанных записей ничего не изменят. Добавь последнюю запись и проверь, хватит ли двух кодов.':
+      'Пока нет замкнутой цепочки. При одинаковом коде и одном вопросе считыватель может воспроизвести все записанные ответы.');
+  return r;
+}
+get('tiles').innerHTML=ar(4).map(i=>'<div class="tile"><b>'+names[i]+'</b><code>'+(i>>1)+(i%2)+'</code></div>').join('');
+get('access').onchange=get('budget').onchange=refresh;
+for(const n of [3,4,5])get('n'+n).onclick=()=>paint(n,2*n-1);
+get('pos').oninput=()=>paint(size,+get('pos').value);
+get('less').onclick=()=>paint(size,Math.max(0,+get('pos').value-1));
+get('more').onclick=()=>paint(size,Math.min(size*2,+get('pos').value+1));
+get('end').onclick=()=>paint(size,size*2);
+refresh();paint(3,5);
+</script>
+</body></html>

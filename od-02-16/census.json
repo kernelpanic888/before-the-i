@@ -1,0 +1,94 @@
+{
+  "binary_partial_tables": {
+    "A": {
+      "variants": 3,
+      "queries": 3,
+      "tables": 19683,
+      "minimum_states": {
+        "1": 3375,
+        "2": 13044,
+        "3": 3264
+      },
+      "forced_k2": 3264,
+      "first_record_k2": {
+        "5": 184,
+        "6": 1000,
+        "7": 1352,
+        "8": 632,
+        "9": 96
+      },
+      "any_three_of_four_k2": 0
+    },
+    "B": {
+      "variants": 4,
+      "queries": 2,
+      "tables": 6561,
+      "minimum_states": {
+        "1": 961,
+        "2": 4424,
+        "3": 1152,
+        "4": 24
+      },
+      "forced_k2": 1176,
+      "first_record_k2": {
+        "5": 384,
+        "6": 504,
+        "7": 240,
+        "8": 48
+      },
+      "any_three_of_four_k2": 24
+    }
+  },
+  "cycles": {
+    "2": {
+      "minimum": 2,
+      "after_each_deletion": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "3": {
+      "minimum": 3,
+      "after_each_deletion": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "4": {
+      "minimum": 2,
+      "after_each_deletion": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "5": {
+      "minimum": 3,
+      "after_each_deletion": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "four_symbols": "4 YYY 2 5 100",
+  "comparison_count": 26286
+}

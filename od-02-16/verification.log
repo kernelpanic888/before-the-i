@@ -1,0 +1,93 @@
+Lean (version 4.31.0-rc1, arm64-apple-darwin24.6.0, commit fd009949156901e6cf15b6d9bf1122294b8e697a, Release)
+Checked Trace
+Checked Capacity
+Checked Search
+Checked Attribution
+Checked Limits
+Checked Scan
+Checked Boundary
+Checked Symbols
+Checked Visible
+Checked Ring
+Checked Examples
+Checked Cross
+Checked Audit
+'OD.Influence.proper_post' does not depend on any axioms
+'OD.Influence.proper_consistent' does not depend on any axioms
+'OD.Influence.from_readout' does not depend on any axioms
+'OD.Influence.joint_code' does not depend on any axioms
+'OD.Influence.consistent_record' does not depend on any axioms
+'OD.Influence.lookup_ok' depends on axioms: [propext, Quot.sound]
+'OD.Influence.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.consistency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.internal_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.effect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.full_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.more_evidence' does not depend on any axioms
+'OD.Influence.colours_mono' does not depend on any axioms
+'OD.Influence.join_inj' depends on axioms: [propext, Quot.sound]
+'OD.Influence.join_split' depends on axioms: [propext, Quot.sound]
+'OD.Influence.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.ceiling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.capacity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.incompatible' does not depend on any axioms
+'OD.Influence.check_iff' depends on axioms: [propext, Quot.sound]
+'OD.Influence.name_seen' depends on axioms: [propext, Quot.sound]
+'OD.Influence.read_id' depends on axioms: [propext]
+'OD.Influence.id_inj' depends on axioms: [propext]
+'OD.Influence.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.enumerated' depends on axioms: [propext, Quot.sound]
+'OD.Influence.witness_ok' depends on axioms: [propext, Quot.sound]
+'OD.Influence.canFit_iff' depends on axioms: [propext, Quot.sound]
+'OD.Influence.minimum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.bad_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.zero_budget' depends on axioms: [propext]
+'OD.Influence.judge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.clash_symm' does not depend on any axioms
+'OD.Influence.same_inside' does not depend on any axioms
+'OD.Influence.no_clash_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.one_bit_hides_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.pair_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.contrast_to_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.existence_without_location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.natural_same' does not depend on any axioms
+'OD.Influence.causality_differs' does not depend on any axioms
+'OD.Influence.passive_limit' does not depend on any axioms
+'OD.Influence.identical_interfaces' does not depend on any axioms
+'OD.Influence.active_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.adaptive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.confounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.quiet_world_twins' does not depend on any axioms
+'OD.Influence.first_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.repeated_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.extend_echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.necessary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.discover_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.silent_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.rename_colours' depends on axioms: [propext, Quot.sound]
+'OD.Influence.rename_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.unrestricted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.visible_change' does not depend on any axioms
+'OD.Influence.visible_in_every_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.autonomous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.ring_proper' depends on axioms: [propext, Quot.sound]
+'OD.Influence.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.ring_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.ring_three' depends on axioms: [propext, Quot.sound]
+'OD.Influence.ring_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.sixth' depends on axioms: [propext]
+'OD.Influence.no_amount_of_replays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.triangle_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.corrupted' depends on axioms: [propext]
+'OD.Influence.unknown_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OD.Influence.lost_certainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean / Python PASS 26286 cases: 19683 + 6561 partial tables, 32 cycles and deletions, 10 controls
+Lean + audit PASS 74
+experiment.py + census.json PASS
+Reader PASS: 25 boundary settings, 27 steps, 26244 tables with code checks and histogram comparison
+OD-02.16 PASS
